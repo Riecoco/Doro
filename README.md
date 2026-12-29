@@ -1,67 +1,43 @@
-# Doro Pomodoro Productivity App
+# Doro
 
-Doro is a Pomodoro productivity web application built for students who want a simple and aesthetic way to manage study sessions. Users can log in, manage personal tasks, use a customizable Pomodoro timer, and view motivational quotes. Admin users can manage the quote collection shown in the app.
+A Pomodoro study app for students: plan your tasks, run a focus timer and see a motivational quote.
 
-## Implemented Features
+Built with Vue 3, Pinia, Tailwind CSS, PHP and MariaDB.
 
-### Authentication
+## What it does
 
-* Users can register and log in.
-* JWT authentication is used to protect private routes.
-* User roles are supported.
-* Admin-only functionality is protected through backend role authorization.
+- Register and log in
+- Add, edit, complete and delete tasks
+- Set your own focus and break times
+- Manage the quotes, as an admin
 
-### Normal User Features
+## What I built
 
-* View the home page with the Pomodoro timer, task panel, and random quote.
-* Create personal tasks using an inline input.
-* Edit existing tasks by clicking on the task text.
-* Save task edits by clicking away from the input.
-* Mark tasks as completed.
-* Delete tasks.
-* Switch between To Do and Completed task views.
-* Change Pomodoro timer settings for focus time, short break, and long break.
+I built Doro on my own from a starter project by my professor, which gave me the Docker setup, basic login and frontend configuration. The features above are my work, in both the Vue frontend and the PHP API.
 
-### Admin Features
+[How I used AI](AIDisclosure.md)
 
-* View (paginated) quotes in the quotes dashboard.
-* Add new quotes.
-* Edit existing quotes.
-* Delete quotes.
+## Run it yourself
 
-## Deferred Features
+You need Docker and Node.js 22.12 or newer.
 
-The original proposal included more personalization and media-related features. To keep the final version stable and realistic for the deadline, the following features were postponed:
+1. Start the backend:
 
-* Spotify integration
-* Time usage reports
-* Subtasks
-* Task notes
-* Background image customization
-* Sound effects when the timer ends
+   ```sh
+   cd backend
+   docker compose up
+   ```
 
-These features may be added in a future version.
+2. Open http://localhost:8080 and log in with `developer` / `secret123`. Choose `developmentdb`, then import `backend/developmentdb.sql`.
 
-## Data Seeder
+3. In a second terminal, start the frontend:
 
-`developmentdb.sql` in the backend folder
+   ```sh
+   cd frontend
+   npm install
+   npm run dev
+   ```
 
-## Test Accounts
-
-```txt
-Normal user: amyra
-Email: amyra@example.com
-Password: password123
-
-Admin user: mia.admin
-Email: mia.admin@example.com
-Password: password123
-```
-
-## AI Disclosure
-
-An AI disclosure statement is included in `AI_DISCLOSURE.md`.
-
-## GitHub Repository
-
-https://github.com/Riecoco/Doro
+4. Open the address it shows and log in with a test account. The password is `password123` for both.
+   - User: `amyra@example.com`
+   - Admin: `mia.admin@example.com`
